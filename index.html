@@ -6,6 +6,7 @@
   <title>Nuestra Historia — Desde el 18 de julio de 2021</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
+  <script src="contenido.js"></script>
   <style>
     :root {
       --bg: #faf7f2;
@@ -16,6 +17,8 @@
       --accent-hover: #73539e;
       --accent-soft: #f3eef9;
       --line: #e4dceb;
+      --ok: #3d8b68;
+      --err: #c95b6b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -25,9 +28,41 @@
       line-height: 1.6;
       padding-bottom: 5rem;
     }
+
+    /* Widget flotante arriba a la derecha */
+    .top-widgets {
+      position: fixed;
+      top: 0.85rem;
+      right: 0.85rem;
+      display: none;
+      gap: 0.45rem;
+      z-index: 90;
+    }
+    .top-widgets.active { display: flex; }
+    .widget-btn {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      color: var(--text);
+      border: 1px solid var(--line);
+      padding: 0.42rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(139, 107, 183, 0.14);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+    }
+    .widget-btn:hover {
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
     header {
       text-align: center;
-      padding: 3.5rem 1.5rem 1.5rem;
+      padding: 4.2rem 1.5rem 1.5rem;
       max-width: 720px;
       margin: 0 auto;
     }
@@ -140,9 +175,7 @@
       font-size: 0.82rem;
       text-decoration: underline;
     }
-    .filter-reset:hover {
-      background: var(--accent-soft);
-    }
+    .filter-reset:hover { background: var(--accent-soft); }
 
     button {
       background: var(--accent);
@@ -174,7 +207,7 @@
       font-size: 0.8rem;
     }
     button.danger {
-      background: #c95b6b;
+      background: var(--err);
       padding: 0.35rem 0.85rem;
       font-size: 0.8rem;
     }
@@ -288,13 +321,146 @@
       align-items: center;
       justify-content: center;
       padding: 1.5rem;
-      z-index: 100;
+      z-index: 120;
     }
     .lightbox.active { display: flex; }
     .lightbox img { max-width: 100%; max-height: 90vh; border-radius: 10px; }
+
+    /* Modales (Carta y Quiz) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 26, 46, 0.68);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      z-index: 110;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 2rem 1.75rem;
+      box-shadow: 0 18px 45px rgba(24, 19, 31, 0.25);
+      position: relative;
+      animation: popIn 0.22s ease-out;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: var(--accent-soft);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      line-height: 32px;
+      text-align: center;
+    }
+    .modal-close:hover { background: var(--line); }
+
+    /* Estilos de la Carta */
+    .letter-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+    .letter-title {
+      font-size: 1.5rem;
+      margin-bottom: 1.1rem;
+      color: var(--text);
+    }
+    .letter-content {
+      font-size: 1rem;
+      color: var(--text);
+      white-space: pre-line;
+      line-height: 1.75;
+    }
+    .letter-sign {
+      margin-top: 1.5rem;
+      font-style: italic;
+      color: var(--accent-hover);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Estilos del Quiz */
+    .quiz-progress {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .quiz-question {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1.15rem;
+      color: var(--text);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      background: var(--accent-soft);
+      color: var(--text);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 0.8rem 1rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .quiz-opt:hover {
+      border-color: var(--accent);
+      background: #ebe2f7;
+    }
+    .quiz-opt.wrong {
+      background: #fdecef;
+      border-color: var(--err);
+      color: #8f2d3b;
+    }
+    .quiz-opt.correct {
+      background: #e6f5ee;
+      border-color: var(--ok);
+      color: #215c42;
+    }
+    .quiz-feedback {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      min-height: 1.4rem;
+    }
   </style>
 </head>
 <body>
+
+  <!-- Widget arriba a la derecha (Carta y Quiz) -->
+  <div id="top-widgets" class="top-widgets">
+    <button class="widget-btn" onclick="abrirCarta()">💌 Carta</button>
+    <button class="widget-btn" onclick="abrirQuiz(false)">🎯 Quiz</button>
+  </div>
 
   <header>
     <h1>Nuestra Historia</h1>
@@ -407,14 +573,44 @@
     <img id="lightbox-img" src="" alt="Recuerdo ampliado" />
   </div>
 
+  <!-- Modal de la Carta -->
+  <div id="letter-modal" class="modal-backdrop" onclick="if(event.target===this) cerrarCarta()">
+    <div class="modal-box">
+      <button class="modal-close" onclick="cerrarCarta()" title="Cerrar">×</button>
+      <div class="letter-tag">Para ti · 6 de enero</div>
+      <h2 id="letter-title" class="letter-title"></h2>
+      <div id="letter-body" class="letter-content"></div>
+      <div id="letter-sign" class="letter-sign"></div>
+    </div>
+  </div>
+
+  <!-- Modal del Quiz -->
+  <div id="quiz-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <button id="quiz-close-btn" class="modal-close" onclick="cerrarQuiz()" title="Cerrar">×</button>
+      <div id="quiz-progress" class="quiz-progress"></div>
+      <h3 id="quiz-question" class="quiz-question"></h3>
+      <div id="quiz-options" class="quiz-options"></div>
+      <div id="quiz-feedback" class="quiz-feedback"></div>
+    </div>
+  </div>
+
   <script>
     const SUPABASE_URL = window.APP_CONFIG.SUPABASE_URL;
     const SUPABASE_ANON_KEY = window.APP_CONFIG.SUPABASE_ANON_KEY;
+    const REGALO_DATA = window.REGALO_DATA || { carta: { titulo: "", texto: "", firma: "" }, quiz: [] };
 
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     let currentUser = null;
     let ascending = true;
     let todosLosRecuerdos = [];
+    let quizActual = 0;
+    let quizBloqueante = false;
+
+    // Instanciar contenido de la carta desde contenido.js
+    document.getElementById("letter-title").textContent = REGALO_DATA.carta.titulo;
+    document.getElementById("letter-body").textContent = REGALO_DATA.carta.texto;
+    document.getElementById("letter-sign").textContent = REGALO_DATA.carta.firma;
 
     // Cálculo en tiempo real desde el 18 de julio de 2021
     const INICIO_RELACION = new Date(2021, 6, 18, 0, 0, 0);
@@ -459,26 +655,118 @@
       const timeline = document.getElementById("timeline");
       const counterBox = document.getElementById("counter-box");
       const filterBar = document.getElementById("filter-bar");
+      const topWidgets = document.getElementById("top-widgets");
       const headerDesc = document.getElementById("header-desc");
 
       if (currentUser) {
         loginPanel.classList.remove("active");
-        toolbar.classList.add("active");
-        timeline.classList.add("active");
-        counterBox.classList.add("active");
-        headerDesc.textContent = "10 años conociéndonos y toda una vida por delante.";
-        cargarRecuerdos();
+        const yaHizoQuiz = Boolean(currentUser.user_metadata?.quiz_completado);
+
+        if (!yaHizoQuiz && REGALO_DATA.quiz.length > 0) {
+          abrirQuiz(true);
+        } else {
+          desbloquearAlbumUI();
+        }
       } else {
         loginPanel.classList.add("active");
         toolbar.classList.remove("active");
         timeline.classList.remove("active");
         counterBox.classList.remove("active");
         filterBar.classList.remove("active");
+        topWidgets.classList.remove("active");
         cerrarPaneles();
+        cerrarCarta();
+        cerrarQuiz();
         timeline.innerHTML = "";
         headerDesc.textContent = "Álbum privado — Solo para nosotros dos.";
       }
     });
+
+    function desbloquearAlbumUI() {
+      document.getElementById("toolbar").classList.add("active");
+      document.getElementById("timeline").classList.add("active");
+      document.getElementById("counter-box").classList.add("active");
+      document.getElementById("top-widgets").classList.add("active");
+      document.getElementById("header-desc").textContent = "10 años conociéndonos y toda una vida por delante.";
+      cargarRecuerdos();
+    }
+
+    /* Lógica de la Carta */
+    function abrirCarta() {
+      document.getElementById("letter-modal").classList.add("active");
+    }
+    function cerrarCarta() {
+      document.getElementById("letter-modal").classList.remove("active");
+    }
+
+    /* Lógica del Quiz */
+    function abrirQuiz(esObligatorio) {
+      if (!REGALO_DATA.quiz.length) return;
+      quizActual = 0;
+      quizBloqueante = esObligatorio;
+      document.getElementById("quiz-close-btn").style.display = esObligatorio ? "none" : "block";
+      document.getElementById("quiz-modal").classList.add("active");
+      renderizarPreguntaQuiz();
+    }
+
+    function cerrarQuiz() {
+      if (quizBloqueante) return;
+      document.getElementById("quiz-modal").classList.remove("active");
+    }
+
+    function renderizarPreguntaQuiz() {
+      const preguntas = REGALO_DATA.quiz;
+      const total = preguntas.length;
+      const item = preguntas[quizActual];
+      const prefix = quizBloqueante
+        ? `Antes de abrir tu regalo · Pregunta ${quizActual + 1} de ${total}`
+        : `Nuestro Quiz · Pregunta ${quizActual + 1} de ${total}`;
+
+      document.getElementById("quiz-progress").textContent = prefix;
+      document.getElementById("quiz-question").textContent = item.pregunta;
+      document.getElementById("quiz-feedback").textContent = "";
+
+      const optsContainer = document.getElementById("quiz-options");
+      optsContainer.innerHTML = item.opciones.map((texto, idx) =>
+        `<button class="quiz-opt" onclick="responderQuiz(${idx}, this)">${texto}</button>`
+      ).join("");
+    }
+
+    async function responderQuiz(indiceElegido, boton) {
+      const preguntas = REGALO_DATA.quiz;
+      const item = preguntas[quizActual];
+      const feedback = document.getElementById("quiz-feedback");
+
+      if (indiceElegido !== item.correcta) {
+        boton.classList.add("wrong");
+        feedback.style.color = "var(--err)";
+        feedback.textContent = "¡Casi! Prueba otra respuesta 😉";
+        return;
+      }
+
+      document.querySelectorAll(".quiz-opt").forEach(b => b.disabled = true);
+      boton.classList.remove("wrong");
+      boton.classList.add("correct");
+      feedback.style.color = "var(--ok)";
+
+      if (quizActual + 1 < preguntas.length) {
+        feedback.textContent = "¡Correcto! Vamos con la siguiente...";
+        setTimeout(() => {
+          quizActual++;
+          renderizarPreguntaQuiz();
+        }, 750);
+      } else {
+        feedback.textContent = "¡Pleno! Desbloqueando vuestra historia...";
+        if (quizBloqueante) {
+          await db.auth.updateUser({ data: { quiz_completado: true } });
+        }
+        setTimeout(() => {
+          quizBloqueante = false;
+          document.getElementById("quiz-modal").classList.remove("active");
+          desbloquearAlbumUI();
+        }, 900);
+      }
+    }
 
     function cerrarPaneles() {
       document.getElementById("upload-panel").classList.remove("active");
