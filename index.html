@@ -21,12 +21,23 @@
       --err: #c95b6b;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Georgia, serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding-bottom: 5rem;
+      padding-bottom: 3rem;
+    }
+
+    /* Canvas de confeti */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 150;
     }
 
     /* Widget flotante arriba a la derecha */
@@ -59,6 +70,34 @@
       background: var(--accent-soft);
       transform: translateY(-1px);
     }
+
+    /* Botón flotante ir arriba */
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.1rem;
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1.15rem;
+      line-height: 42px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(139, 107, 183, 0.32);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.25s, transform 0.25s, background 0.2s;
+      z-index: 85;
+    }
+    .scroll-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .scroll-top-btn:hover { background: var(--accent-hover); }
 
     header {
       text-align: center;
@@ -312,6 +351,18 @@
     .card-body h2 { font-size: 1.25rem; margin-bottom: 0.4rem; }
     .card-body p { color: var(--muted); white-space: pre-line; }
 
+    /* Pie de página */
+    footer {
+      display: none;
+      text-align: center;
+      margin-top: 2.5rem;
+      padding: 1.5rem 1rem 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    footer.active { display: block; }
+
     /* Visor pantalla completa */
     .lightbox {
       position: fixed;
@@ -456,11 +507,17 @@
 </head>
 <body>
 
+  <!-- Canvas para el confeti -->
+  <canvas id="confetti-canvas"></canvas>
+
   <!-- Widget arriba a la derecha (Carta y Quiz) -->
   <div id="top-widgets" class="top-widgets">
     <button class="widget-btn" onclick="abrirCarta()">💌 Carta</button>
     <button class="widget-btn" onclick="abrirQuiz(false)">🎯 Quiz</button>
   </div>
+
+  <!-- Botón flotante para subir rápido arriba -->
+  <button id="scroll-top-btn" class="scroll-top-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Volver arriba">↑</button>
 
   <header>
     <h1>Nuestra Historia</h1>
@@ -568,6 +625,9 @@
   <!-- Contenedor de la línea del tiempo -->
   <main id="timeline" class="timeline"></main>
 
+  <!-- Pie de página -->
+  <footer id="app-footer">Hecho con ❤️ para ti · Reyes 2027</footer>
+
   <!-- Visor ampliado -->
   <div id="lightbox" class="lightbox" onclick="this.classList.remove('active')">
     <img id="lightbox-img" src="" alt="Recuerdo ampliado" />
@@ -612,7 +672,8 @@
     document.getElementById("letter-body").textContent = REGALO_DATA.carta.texto;
     document.getElementById("letter-sign").textContent = REGALO_DATA.carta.firma;
 
-    // Cálculo en tiempo real desde el 18 de julio de 2021
+    // Año en que os conocisteis y fecha de inicio de la relación
+    const ANIO_NOS_CONOCIMOS = 2016;
     const INICIO_RELACION = new Date(2021, 6, 18, 0, 0, 0);
 
     function actualizarContador() {
@@ -648,6 +709,60 @@
     actualizarContador();
     setInterval(actualizarContador, 1000);
 
+    // Mostrar/ocultar botón flotante "ir arriba" al hacer scroll
+    window.addEventListener("scroll", () => {
+      const btnTop = document.getElementById("scroll-top-btn");
+      if (currentUser && window.scrollY > 450) {
+        btnTop.classList.add("visible");
+      } else {
+        btnTop.classList.remove("visible");
+      }
+    });
+
+    // Animación de confeti lila y dorado
+    function lanzarConfeti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colores = ["#8b6bb7", "#b799e0", "#f4c95d", "#e88d9c", "#ffffff", "#73539e"];
+      const particulas = Array.from({ length: 110 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.6 - 10,
+        w: Math.random() * 8 + 5,
+        h: Math.random() * 5 + 4,
+        color: colores[Math.floor(Math.random() * colores.length)],
+        vx: (Math.random() - 0.5) * 3.5,
+        vy: Math.random() * 3.5 + 2.5,
+        rot: Math.random() * Math.PI * 2,
+        vrot: (Math.random() - 0.5) * 0.14
+      }));
+
+      let frames = 0;
+      function animar() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particulas.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 170) {
+          requestAnimationFrame(animar);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animar();
+    }
+
     db.auth.onAuthStateChange((_event, session) => {
       currentUser = session?.user || null;
       const loginPanel = document.getElementById("login-panel");
@@ -656,6 +771,7 @@
       const counterBox = document.getElementById("counter-box");
       const filterBar = document.getElementById("filter-bar");
       const topWidgets = document.getElementById("top-widgets");
+      const footer = document.getElementById("app-footer");
       const headerDesc = document.getElementById("header-desc");
 
       if (currentUser) {
@@ -674,6 +790,8 @@
         counterBox.classList.remove("active");
         filterBar.classList.remove("active");
         topWidgets.classList.remove("active");
+        footer.classList.remove("active");
+        document.getElementById("scroll-top-btn").classList.remove("visible");
         cerrarPaneles();
         cerrarCarta();
         cerrarQuiz();
@@ -683,11 +801,14 @@
     });
 
     function desbloquearAlbumUI() {
+      const aniosConociendonos = new Date().getFullYear() - ANIO_NOS_CONOCIMOS;
       document.getElementById("toolbar").classList.add("active");
       document.getElementById("timeline").classList.add("active");
       document.getElementById("counter-box").classList.add("active");
       document.getElementById("top-widgets").classList.add("active");
-      document.getElementById("header-desc").textContent = "10 años conociéndonos y toda una vida por delante.";
+      document.getElementById("app-footer").classList.add("active");
+      document.getElementById("header-desc").textContent =
+        `${aniosConociendonos} años conociéndonos y toda una vida por delante.`;
       cargarRecuerdos();
     }
 
@@ -757,6 +878,7 @@
         }, 750);
       } else {
         feedback.textContent = "¡Pleno! Desbloqueando vuestra historia...";
+        lanzarConfeti();
         if (quizBloqueante) {
           await db.auth.updateUser({ data: { quiz_completado: true } });
         }
@@ -764,7 +886,7 @@
           quizBloqueante = false;
           document.getElementById("quiz-modal").classList.remove("active");
           desbloquearAlbumUI();
-        }, 900);
+        }, 1100);
       }
     }
 
