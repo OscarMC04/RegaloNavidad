@@ -29,7 +29,7 @@ window.REGALO_DATA = {
         "18 de julio de 2021",
         "21 de diciembre de 2018"
       ],
-      correcta: 2
+      correcta: 1
     },
     {
       pregunta: "¿Qué apodo me pusieron tus padres al principio de la relación?",
@@ -39,7 +39,7 @@ window.REGALO_DATA = {
         "El de la punta",
         "Mastín"
       ],
-      correcta: 3
+      correcta: 2
     },
     {
       pregunta: "¿En qué evento nos besamos antes de empezar a salir?",
@@ -49,7 +49,7 @@ window.REGALO_DATA = {
         "En la semifinal de la Eurocopa contra Italia",
         "En la final de la Eurocopa contra Brasil"
       ],
-      correcta: 3
+      correcta: 2
     },
     {
       pregunta: "¿Qué dijiste el día de nuestra graduación?",
@@ -59,7 +59,7 @@ window.REGALO_DATA = {
         "Casi me caigo al subir",
         "Aló presidentes"
       ],
-      correcta: 2
+      correcta: 0
     }
   ]
 };
