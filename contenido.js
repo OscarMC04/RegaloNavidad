@@ -4,14 +4,11 @@ window.REGALO_DATA = {
   // =========================================================================
   carta: {
     titulo: "Feliz Día de Reyes mi amor",
-    texto: `Sorpresa mi vida, después de meses calentándote la oreja por fin sabes que es tu regalo sorpresa de reyes. No se si habré llegado a hacer todo lo que quería,
-	    pero estoy contento de lo que he hecho. No quería desvelarte nada porque quería ver tu cara cuando lo descubrieras, que se te asome la sonrisa y te caiga una 
-            lagrimita. Ha sido bonito recordar tantas cosas vividas mientras buscaba y seleccionaba las fotos y ahora tu vas a experimentar lo mismo. La idea de esto es 
-	    mejorar lo que una vez propusimos de hacerlo en un cuaderno de fotos y seguir expandiéndolo sin parar durante toda nuestra vida. Recoger todos lo que hemos 
-     	    vivido y lo que nos queda por recorrer: viajes, logros, progresos, familia... Pero sobre todo para recordarnos a nosotros. Espero que me sigas acompañando
-	    en este viaje para siempre, ya que contigo es mucho más fácil y divertido vivir, por eso quiero decirte que te amo muchísimo, cada día más y que soy la 
-	    persona más afortunada del mundo porque hayas llegado a mi vida tan pronto. Es una suerte que llevemos tantos años recogiendo recuerdos y este va a ser
-	    el sitio para almacenarlos si decides ayudarme. `,
+    texto: `Sorpresa mi vida, después de meses calentándote la oreja por fin sabes qué es tu regalo sorpresa de Reyes. No sé si habré llegado a hacer todo lo que quería, pero estoy contento de lo que he hecho. No quería desvelarte nada porque quería ver tu cara cuando lo descubrieras, que se te asome la sonrisa y te caiga una lagrimita.
+
+Ha sido bonito recordar tantas cosas vividas mientras buscaba y seleccionaba las fotos y ahora tú vas a experimentar lo mismo. La idea de esto es mejorar lo que una vez propusimos de hacerlo en un cuaderno de fotos y seguir expandiéndolo sin parar durante toda nuestra vida. Recoger todo lo que hemos vivido y lo que nos queda por recorrer: viajes, logros, progresos, familia... Pero sobre todo para recordarnos a nosotros.
+
+Espero que me sigas acompañando en este viaje para siempre, ya que contigo es mucho más fácil y divertido vivir. Por eso quiero decirte que te amo muchísimo, cada día más, y que soy la persona más afortunada del mundo porque hayas llegado a mi vida tan pronto. Es una suerte que llevemos tantos años recogiendo recuerdos y este va a ser el sitio para almacenarlos si decides ayudarme.`,
     firma: "Con todo mi amor, Óscar"
   },
 
@@ -22,7 +19,7 @@ window.REGALO_DATA = {
   // =========================================================================
   quiz: [
     {
-      pregunta: "¿Que día empezamos nuestra PRIMERA relación?",
+      pregunta: "¿Qué día empezamos nuestra PRIMERA relación?",
       opciones: [
         "15 de septiembre de 2018",
         "21 de noviembre de 2018",
