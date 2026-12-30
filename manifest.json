@@ -1,0 +1,15 @@
+{
+  "name": "Nuestra Historia",
+  "short_name": "Nuestra Historia",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#faf7f2",
+  "theme_color": "#8b6bb7",
+  "icons": [
+    {
+      "src": "icono.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
